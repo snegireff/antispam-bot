@@ -33,6 +33,8 @@ echo "🏗️  Збірка Docker образу..."
 gcloud builds submit --tag "${IMAGE_NAME}" --project "${PROJECT_ID}"
 
 # Деплой на Cloud Run. Роздільник «;» замість коми, бо в ALLOWED_CHAT_IDS можуть бути коми.
+# --no-cpu-throttling: бот працює без вхідних запитів, а за замовчуванням Cloud Run дає CPU лише під час запиту.
+# Цей режим вимагає щонайменше 512Mi пам'яті.
 echo "☁️  Деплой на Cloud Run..."
 gcloud run deploy "${SERVICE_NAME}" \
   --project "${PROJECT_ID}" \
@@ -42,7 +44,8 @@ gcloud run deploy "${SERVICE_NAME}" \
   --no-allow-unauthenticated \
   --min-instances 1 \
   --max-instances 1 \
-  --memory 256Mi \
+  --no-cpu-throttling \
+  --memory 512Mi \
   --cpu 1 \
   --set-env-vars "^;^BOT_TOKEN=${BOT_TOKEN};ALLOWED_CHAT_IDS=${ALLOWED_CHAT_IDS};CAPTCHA_TIMEOUT=${CAPTCHA_TIMEOUT:-120};MAX_ATTEMPTS=${MAX_ATTEMPTS:-3}"
 

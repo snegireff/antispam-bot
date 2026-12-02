@@ -94,6 +94,7 @@ gcloud run deploy antispam-bot \
   --no-allow-unauthenticated \
   --min-instances 1 \
   --max-instances 1 \
+  --no-cpu-throttling \
   --memory 512Mi \
   --cpu 1 \
   --set-env-vars "^;^BOT_TOKEN=ваш_токен;ALLOWED_CHAT_IDS=-1001234567890;CAPTCHA_TIMEOUT=120;MAX_ATTEMPTS=3"
@@ -135,18 +136,7 @@ gcloud run deploy antispam-bot --image gcr.io/YOUR_PROJECT_ID/antispam-bot --reg
 
 ## 💰 Вартість
 
-**Cloud Run ціноутворення:**
-- **CPU:** $0.00002400 за vCPU-секунду
-- **Пам'ять:** $0.00000250 за GiB-секунду
-- **Запити:** Перші 2 мільйони безкоштовно
-
-**Приблизна вартість для маленького бота:**
-- З `min-instances=1`: ~$5-10/місяць
-- Без min-instances (не рекомендується для polling-ботів): ~$1-3/місяць
-
-**Безкоштовний тариф GCP:**
-- $300 кредиту для нових користувачів (на 90 днів)
-- Потім стандартні тарифи
+Бот тримає одну копію постійно увімкненою з CPU поза запитами, тож Cloud Run бере плату за весь час роботи, а не за запити. Актуальні тарифи: [Cloud Run pricing](https://cloud.google.com/run/pricing), суму для свого регіону порахуйте в [калькуляторі](https://cloud.google.com/products/calculator). Для одного бота дешевшим може бути Docker на власному сервері (див. README).
 
 ## ⚙️ Налаштування регіону
 
